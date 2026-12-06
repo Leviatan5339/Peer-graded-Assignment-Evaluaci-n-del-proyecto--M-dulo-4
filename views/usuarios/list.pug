@@ -1,0 +1,13 @@
+extends ../layout
+block content
+  h1 Usuarios
+  table
+    tr
+      th Nombre
+      th Email
+      th Verificado
+    each u in usuarios
+      tr
+        td= u.nombre
+        td= u.email
+        td= u.verificado ? 'Si' : 'No'

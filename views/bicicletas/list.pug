@@ -1,0 +1,18 @@
+extends ../layout
+block content
+  h1 Bicicletas
+  a.btn(href="/bicicletas/create") Nueva bicicleta
+  table
+    tr
+      th Codigo
+      th Color
+      th Modelo
+      th
+    each b in bicis
+      tr
+        td= b.code
+        td= b.color
+        td= b.modelo
+        td
+          form(action="/bicicletas/" + b.id + "/delete" method="POST" style="padding:0;box-shadow:none;background:none")
+            button(type="submit" style="margin:0;background:#c62828") Borrar

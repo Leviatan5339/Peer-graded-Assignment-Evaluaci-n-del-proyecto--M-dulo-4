@@ -1,0 +1,34 @@
+doctype html
+html(lang="es")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title || 'Red de Bicicletas'
+    style.
+      body{font-family:system-ui,sans-serif;margin:0;background:#f5f7fa;color:#222}
+      nav{background:#1b5e20;padding:.8rem 1.2rem;display:flex;gap:1rem;align-items:center}
+      nav a{color:#fff;text-decoration:none;font-weight:600} nav .sp{flex:1}
+      main{max-width:640px;margin:1.5rem auto;padding:0 1rem}
+      form{background:#fff;padding:1.2rem;border-radius:8px;box-shadow:0 1px 4px #0002}
+      label{display:block;margin:.7rem 0 .2rem;font-weight:600}
+      input{width:100%;padding:.5rem;box-sizing:border-box;border:1px solid #bbb;border-radius:4px}
+      button,.btn{display:inline-block;margin-top:1rem;padding:.55rem 1rem;background:#2e7d32;color:#fff;border:0;border-radius:4px;text-decoration:none;cursor:pointer;font-size:1rem}
+      .btn.google{background:#c62828} .flash{padding:.7rem;border-radius:4px} .flash.ok{background:#c8e6c9} .flash.error,.error{background:#ffcdd2;padding:.5rem;border-radius:4px}
+      table{width:100%;border-collapse:collapse;background:#fff} td,th{padding:.5rem;border-bottom:1px solid #ddd;text-align:left}
+  body
+    nav
+      a(href="/") Inicio
+      if user
+        a(href="/bicicletas") Bicicletas
+        a(href="/usuarios") Usuarios
+        span.sp
+        span(style="color:#fff")= user.nombre
+        a(href="/logout") Salir
+      else
+        span.sp
+        a(href="/login") Entrar
+        a(href="/usuarios/create") Registrarse
+    main
+      if flash
+        p.flash(class=flash.type)= flash.text
+      block content

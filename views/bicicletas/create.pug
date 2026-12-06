@@ -1,0 +1,17 @@
+extends ../layout
+block content
+  h1 Nueva bicicleta
+  each err in Object.values(errors || {})
+    p.error= err.message
+  form(action="/bicicletas/create" method="POST")
+    label(for="code") Codigo
+    input#code(type="number" name="code" value=bici.code required)
+    label(for="color") Color
+    input#color(type="text" name="color" value=bici.color required)
+    label(for="modelo") Modelo
+    input#modelo(type="text" name="modelo" value=bici.modelo required)
+    label(for="lat") Latitud (opcional)
+    input#lat(type="text" name="lat" value=bici.lat)
+    label(for="lng") Longitud (opcional)
+    input#lng(type="text" name="lng" value=bici.lng)
+    button(type="submit") Guardar

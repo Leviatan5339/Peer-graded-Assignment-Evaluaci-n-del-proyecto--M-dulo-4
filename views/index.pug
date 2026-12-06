@@ -1,0 +1,6 @@
+extends layout
+block content
+  h1 Red de Bicicletas
+  p Modulo 4: login con Google y Facebook, despliegue en Heroku, Mongo Atlas, SendGrid y New Relic.
+  unless user
+    a.btn(href="/login") Iniciar sesion

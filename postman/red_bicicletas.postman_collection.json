@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "Red de Bicicletas - Modulo 4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Authenticate (guarda el token)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "const json = pm.response.json();",
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "if (json.data && json.data.token) { pm.collectionVariables.set('token', json.data.token); }"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"TU_EMAIL\",\n  \"password\": \"TU_PASSWORD\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/auth/authenticate", "host": ["{{baseUrl}}"], "path": ["api", "auth", "authenticate"] }
+      }
+    },
+    {
+      "name": "2. Facebook token (valida con Facebook)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "const json = pm.response.json();",
+        "if (json.data && json.data.token) { pm.collectionVariables.set('token', json.data.token); }"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"access_token\": \"TU_ACCESS_TOKEN_DE_FACEBOOK\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/auth/facebook_token", "host": ["{{baseUrl}}"], "path": ["api", "auth", "facebook_token"] }
+      }
+    },
+    {
+      "name": "3. Listar bicicletas (CON token)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "x-access-token", "value": "{{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/bicicletas", "host": ["{{baseUrl}}"], "path": ["api", "bicicletas"] }
+      }
+    },
+    {
+      "name": "4. Listar bicicletas (SIN token, da 401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/bicicletas", "host": ["{{baseUrl}}"], "path": ["api", "bicicletas"] }
+      }
+    }
+  ]
+}

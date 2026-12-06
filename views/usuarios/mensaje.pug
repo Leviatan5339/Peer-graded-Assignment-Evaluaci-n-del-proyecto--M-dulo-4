@@ -1,0 +1,11 @@
+extends ../layout
+block content
+  h1 Revisa tu email
+  p Te enviamos un email de bienvenida a 
+    strong= email
+    |  con el link para verificar tu cuenta.
+  unless enviado
+    p.error No se pudo enviar el email. Revisa la consola del servidor.
+  if previewUrl
+    p Entorno de pruebas (Ethereal): 
+      a(href=previewUrl target="_blank") ver email

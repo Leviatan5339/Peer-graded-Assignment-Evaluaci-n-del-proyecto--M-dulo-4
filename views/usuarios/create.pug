@@ -1,0 +1,15 @@
+extends ../layout
+block content
+  h1 Crear cuenta
+  each err in Object.values(errors || {})
+    p.error= err.message
+  form(action="/usuarios/create" method="POST")
+    label(for="nombre") Nombre
+    input#nombre(type="text" name="nombre" value=usuario.nombre required)
+    label(for="email") Email
+    input#email(type="email" name="email" value=usuario.email required)
+    label(for="password") Password
+    input#password(type="password" name="password" required minlength="6")
+    label(for="confirm_password") Confirmar password
+    input#confirm_password(type="password" name="confirm_password" required minlength="6")
+    button(type="submit") Registrarme
