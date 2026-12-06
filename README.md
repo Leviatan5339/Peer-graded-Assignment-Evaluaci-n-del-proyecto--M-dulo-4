@@ -30,3 +30,6 @@ y monitoreo con New Relic.
 
 Importa `postman/red_bicicletas.postman_collection.json`, cambia `TU_EMAIL` y `TU_PASSWORD`
 en la peticion 1 y `TU_ACCESS_TOKEN_DE_FACEBOOK` en la 2.
+
+## Nota sobre el despliegue
+Heroku exige tarjeta de pago para crear apps, asi que desplegue en Render (plan gratis). El proyecto sigue listo para Heroku: incluye Procfile y lee NODE_ENV y MONGO_URI del ambiente.
